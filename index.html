@@ -1,77 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>شركة التأمين العربية - عمان</title>
+<title>العربية للتأمين - عمان</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
-*{box-sizing:border-box;font-family:Tahoma,Arial}
-body{margin:0;background:#f2f4f7;color:#111}
-header{background:#0b3d91;color:#fff;padding:18px;text-align:center}
-header h1{margin:0;font-size:22px}
-header p{margin:5px 0 0;opacity:.9}
-.hero{background:#fff;margin:15px;border-radius:14px;padding:20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.hero h2{color:#0b3d91;margin:0}
-.price{font-size:42px;font-weight:bold;color:#e67e00;margin:10px 0}
-.price span{font-size:16px;color:#555}
-.btn{background:#e67e00;color:#fff;border:0;padding:14px 20px;border-radius:10px;font-size:18px;width:100%;cursor:pointer;font-weight:bold}
-.card{background:#fff;margin:15px;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-label{display:block;margin:12px 0 5px;font-weight:bold}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:16px}
-.result{margin-top:15px;padding:15px;border-radius:10px;background:#e8f5e9;display:none}
-.result b{color:#0b3d91}
-footer{text-align:center;padding:15px;color:#777;font-size:13px}
-</style>
-</head>
-<body>
-<header>
-<h1>شركة التأمين العربية في عمان</h1>
-<p>تأمين سيارتك بسرعة وسهولة</p>
-</header>
-
-<div class="hero">
-<h2>تأمين الطرف الثالث</h2>
-<div class="price">39 <span>ريال عماني / سنوياً</span></div>
-<p>✅ تغطية فورية &nbsp; ✅ بدون فحص &nbsp; ✅ إصدار خلال دقائق</p>
-<button class="btn" onclick="document.getElementById('search').scrollIntoView({behavior:'smooth'})">ابحث عن سيارتك الآن</button>
-</div>
-
-<div class="card" id="search">
-<h3>🔍 ابحث عن سيارتك</h3>
-<label>رقم اللوحة</label>
-<input id="plate" placeholder="مثال: 12345">
-<label>رقم الليسن / الرخصة</label>
-<input id="lic" placeholder="مثال: 12345678">
-<button class="btn" onclick="searchCar()">بحث</button>
-<div class="result" id="res"></div>
-</div>
-
-<div class="card">
-<h3>لماذا نحن؟</h3>
-<p>✔ أرخص سعر في عمان - 39 ريال فقط</p>
-<p>✔ دفع آمن وتوثيق فوري</p>
-<p>✔ خدمة عملاء 24/7</p>
-<p>✔ معتمد في جميع شركات التأمين</p>
-</div>
-
-<footer>© 2026 شركة التأمين العربية - عمان | جميع الحقوق محفوظة</footer>
-
-<script>
-function searchCar(){
-  var p=document.getElementById('plate').value.trim();
-  var l=document.getElementById('lic').value.trim();
-  var r=document.getElementById('res');
-  if(p=="12345" && l=="12345678"){
-    r.style.display="block";
-    r.innerHTML="<b>تم العثور على السيارة ✅</b><br><br>السيارة: تويوتا كامري 2022<br>المالك: أحمد البلوشي<br>رقم اللوحة: 12345<br>السعر: <b>39 ريال عماني</b><br><br><button class='btn' onclick='alert(\"تم إرسال طلبك بنجاح! سنتواصل معك قريباً\")'>اشتري التأمين الآن - 39 ريال</button>";
-  } else if(p=="" || l==""){
-    r.style.display="block"; r.style.background="#fff3e0";
-    r.innerHTML="⚠️ من فضلك أدخل رقم اللوحة ورقم الليسن";
-  } else {
-    r.style.display="block"; r.style.background="#ffebee";
-    r.innerHTML="❌ لم يتم العثور على هذه السيارة.<br>للتجربة استخدم: لوحة <b>12345</b> + ليسن <b>12345678</b>";
-  }
-}
-</script>
-</body>
-</html>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #f2f4f7; color: #222; }
+header { background: linear-gradient(135deg, #0b3d91, #0e6ad6); color: white; padding: 30px 20px; text-align: center; }
+header h1 { font-size: 26px; margin-bottom: 5px; }
+header p { opacity: .9; font-size: 15px; }
+.container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+.card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,.08); }
+.section-title { margin: 20px 0 10px; font-size: 19px; }
+.pkg { border: 2px solid #eee; border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.pkg.active { border-color: #0b3d91; background: #eef4ff; }
+.pkg b
