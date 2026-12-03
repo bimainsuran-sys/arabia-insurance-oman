@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>العربية للتأمين - عمان</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo','Segoe UI', sans-serif; }
@@ -20,7 +21,25 @@ header p { opacity: .9; font-size: 15px; margin-top: 5px; }
 .pkg span { color: #0b3d91; font-weight: 900; }
 label { display: block; margin: 12px 0 5px; font-weight: 700; font-size: 14px; }
 input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; }
-.btn { background: #25D366; color: white; border: none; padding: 15px; border-radius: 10px; font-size: 18px; font-weight: 900; cursor: pointer; width: 100%; margin-top: 14px; }
+.btn { background: #25D366; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 17px; font-weight: 900; cursor: pointer; width: 100%; margin-top: 12px; }
+.btn-blue { background: #0b3d91; }
+.btn-dark { background: #111; }
+#invoice { display: none; background: #fff; border: 2px solid #0b3d91; border-radius: 6px; margin-top: 15px; overflow: hidden; }
+.inv-head { text-align: center; padding: 20px 20px 10px; border-bottom: 3px solid #0b3d91; }
+.inv-head img { max-width: 260px; width: 100%; }
+.inv-head h3 { color: #0b3d91; margin-top: 6px; font-size: 18px; }
+.inv-head p { font-size: 13px; color: #666; }
+.inv-body { padding: 20px; }
+.inv-meta { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; padding-bottom: 12px; border-bottom: 1px dashed #ccc; }
+.inv-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.inv-table td { padding: 11px 10px; border-bottom: 1px solid #eee; font-size: 15px; }
+.inv-table td:first-child { color: #666; width: 38%; font-weight: 700; }
+.inv-table td:last-child { font-weight: 900; text-align: left; }
+.inv-total { display: flex; justify-content: space-between; background: #0b3d91; color: white; padding: 14px 16px; border-radius: 10px; margin-top: 14px; font-weight: 900; font-size: 18px; }
+.inv-sign { display: flex; justify-content: space-between; margin-top: 24px; font-size: 13px; color: #555; }
+.inv-sign div { text-align: center; }
+.inv-sign .line { width: 130px; border-top: 1px solid #333; margin: 26px auto 6px; }
+.inv-note { text-align: center; font-size: 14px; font-weight: 700; color: #0b3d91; margin-top: 16px; border-top: 1px dashed #ccc; padding-top: 12px; line-height: 1.7; }
 footer { text-align: center; color: #888; padding: 20px; font-size: 13px; }
 </style>
 </head>
@@ -28,7 +47,7 @@ footer { text-align: center; color: #888; padding: 20px; font-size: 13px; }
 
 <header>
 <h1>🛡️ العربية للتأمين - عمان</h1>
-<p>اختر باقتك، عبي بياناتك، وارسالها واتساب فوراً</p>
+<p>اختر باقتك، عبي بياناتك، واحصل على فاتورتك فوراً</p>
 </header>
 
 <div class="container">
@@ -50,7 +69,27 @@ footer { text-align: center; color: #888; padding: 20px; font-size: 13px; }
 <label>رقم الليسن *</label><input id="license" placeholder="رقم رخصة القيادة">
 <label>المحافظة *</label><select id="gov"><option>مسقط</option><option>ظفار</option><option>مسندم</option><option>البريمي</option><option>الداخلية</option><option>شمال الباطنة</option><option>جنوب الباطنة</option><option>شمال الشرقية</option><option>جنوب الشرقية</option><option>الظاهرة</option><option>الوسطى</option></select>
 <label>رقم الهاتف / واتساب *</label><input id="phone" placeholder="مثال: 9689XXXXXXX">
-<button class="btn" onclick="sendWhats()">📲 إرسال الطلب واتساب</button>
+<button class="btn btn-blue" onclick="makeInvoice()">🧾 إنشاء الفاتورة</button>
+</div>
+
+<div id="invoice">
+  <div class="inv-head">
+    <img src="logo.png" alt="Arabia Insurance">
+    <h3>شركة التأمين العربية فالكون - سلطنة عمان</h3>
+    <p>فاتورة رسمية | واتساب: 71932335</p>
+  </div>
+  <div class="inv-body">
+    <div class="inv-meta"><span id="invNo">فاتورة رقم: INV-0001</span><span id="invDate">التاريخ: -</span></div>
+    <table class="inv-table" id="invRows"></table>
+    <div class="inv-total"><span>الإجمالي المستحق</span><span id="invTotal"></span></div>
+    <div class="inv-sign"><div><div class="line"></div>توقيع الموظف</div><div><div class="line"></div>توقيع العميل</div></div>
+    <p class="inv-note">يرجى ارفاق صورة الفاتورة واتساب مع صورة الملكية ورخصة القيادة لإتمام صدور الوثيقة</p>
+  </div>
+</div>
+
+<div id="afterBtns" style="display:none">
+<button class="btn btn-dark" onclick="downloadInvoice()">📸 تحميل صورة الفاتورة</button>
+<button class="btn" onclick="sendWhats()">📲 إرسال البيانات واتساب</button>
 </div>
 </div>
 
@@ -65,7 +104,7 @@ function selectPkg(el, name, price){
   selName = name; selPrice = price;
   document.getElementById('selectedText').innerText = name + ' - ' + price + ' ريال';
 }
-function sendWhats(){
+function makeInvoice(){
   let n = document.getElementById('custName').value.trim();
   let t = document.getElementById('carType').value;
   let m = document.getElementById('carModel').value.trim();
@@ -74,7 +113,37 @@ function sendWhats(){
   let g = document.getElementById('gov').value;
   let ph = document.getElementById('phone').value.trim();
   if(!n || !m || !p || !l || !ph){ alert('عبي كل الحقول المطلوبة'); return; }
-  let msg = `طلب تأمين جديد - العربية للتأمين عمان\n\n👤 اسم العميل: ${n}\n📦 الباقة: ${selName} - ${selPrice} ريال\n🚗 نوع المركبة: ${t}\n🚙 الموديل: ${m}\n🔢 رقم اللوحة: ${p}\n🪪 رقم الليسن: ${l}\n📍 المحافظة: ${g}\n📞 الهاتف: ${ph}`;
+  let invNum = 'INV-' + Math.floor(1000 + Math.random()*9000);
+  document.getElementById('invNo').innerText = 'فاتورة رقم: ' + invNum;
+  document.getElementById('invDate').innerText = 'التاريخ: ' + new Date().toLocaleDateString('ar-OM');
+  document.getElementById('invRows').innerHTML = `
+    <tr><td>اسم العميل</td><td>${n}</td></tr>
+    <tr><td>الباقة المختارة</td><td>${selName}</td></tr>
+    <tr><td>نوع المركبة</td><td>${t}</td></tr>
+    <tr><td>موديل المركبة</td><td>${m}</td></tr>
+    <tr><td>رقم اللوحة</td><td>${p}</td></tr>
+    <tr><td>رقم الليسن</td><td>${l}</td></tr>
+    <tr><td>المحافظة</td><td>${g}</td></tr>
+    <tr><td>رقم الهاتف</td><td>${ph}</td></tr>
+  `;
+  document.getElementById('invTotal').innerText = selPrice + ' ريال عماني';
+  document.getElementById('invoice').style.display = 'block';
+  document.getElementById('afterBtns').style.display = 'block';
+  document.getElementById('invoice').scrollIntoView({behavior:'smooth'});
+  window._inv = {n,t,m,p,l,g,ph,invNum};
+}
+function downloadInvoice(){
+  html2canvas(document.getElementById('invoice'),{scale:2}).then(c=>{
+    let a = document.createElement('a');
+    a.download = 'فاتورة-التأمين.png';
+    a.href = c.toDataURL();
+    a.click();
+  });
+}
+function sendWhats(){
+  if(!window._inv){ alert('أنشئ الفاتورة أولاً'); return; }
+  let d = window._inv;
+  let msg = `طلب تأمين جديد - العربية للتأمين عمان\n\n🧾 فاتورة رقم: ${d.invNum}\n👤 اسم العميل: ${d.n}\n📦 الباقة: ${selName} - ${selPrice} ريال\n🚗 نوع المركبة: ${d.t}\n🚙 الموديل: ${d.m}\n🔢 رقم اللوحة: ${d.p}\n🪪 رقم الليسن: ${d.l}\n📍 المحافظة: ${d.g}\n📞 الهاتف: ${d.ph}\n\nيرجى ارفاق صورة الفاتورة واتساب مع صورة الملكية ورخصة القيادة لإتمام صدور الوثيقة`;
   window.open('https://wa.me/96871932335?text=' + encodeURIComponent(msg), '_blank');
 }
 </script>
