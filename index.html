@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>العربية للتأمين - عمان</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo','Segoe UI', Tahoma, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo','Segoe UI', sans-serif; }
 body { background: #eef1f5; color: #222; }
 header { background: linear-gradient(135deg, #0b3d91, #0e6ad6); color: white; padding: 30px 20px; text-align: center; }
-header h1 { font-size: 26px; margin-bottom: 5px; font-weight: 900; }
+header h1 { font-size: 26px; font-weight: 900; }
+header p { opacity: .9; font-size: 15px; margin-top: 5px; }
 .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
 .card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,.08); }
 .section-title { margin: 20px 0 10px; font-size: 19px; font-weight: 900; }
@@ -19,31 +19,8 @@ header h1 { font-size: 26px; margin-bottom: 5px; font-weight: 900; }
 .pkg b { font-size: 16px; }
 .pkg span { color: #0b3d91; font-weight: 900; }
 label { display: block; margin: 12px 0 5px; font-weight: 700; font-size: 14px; }
-input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; background: white; font-family: 'Cairo',sans-serif; }
-.btn { background: #25D366; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 17px; font-weight: 900; cursor: pointer; width: 100%; margin-top: 12px; }
-.btn-blue { background: #0b3d91; }
-.btn-dark { background: #111; }
-
-/* ===== الفاتورة الرسمية ===== */
-#invoice { display: none; position: relative; overflow: hidden; background: #fffdf8; border: 2px solid #0b3d91; border-radius: 4px; padding: 0; margin-top: 15px; }
-#invoice::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, rgba(11,61,145,.06) 0%, transparent 60%); pointer-events: none; }
-.inv-top { background: linear-gradient(135deg,#0b3d91,#0e6ad6); color: white; padding: 22px 22px 18px; display: flex; justify-content: space-between; align-items: center; position: relative; }
-.inv-top h2 { font-size: 24px; font-weight: 900; line-height: 1.2; }
-.inv-top p { font-size: 13px; opacity: .9; margin-top: 4px; }
-.inv-top .inv-badge { background: white; color: #0b3d91; padding: 8px 14px; border-radius: 30px; font-weight: 900; font-size: 14px; text-align: center; min-width: 110px; }
-.inv-body { padding: 22px; position: relative; }
-.inv-meta { display: flex; justify-content: space-between; border-bottom: 2px solid #0b3d91; padding-bottom: 12px; margin-bottom: 14px; font-weight: 700; font-size: 14px; }
-.inv-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
-.inv-table td { padding: 11px 10px; border-bottom: 1px solid #e8e0c8; font-size: 15px; }
-.inv-table td:first-child { color: #666; width: 38%; font-weight: 700; }
-.inv-table td:last-child { font-weight: 900; text-align: left; }
-.inv-total-box { display: flex; justify-content: space-between; align-items: center; background: #0b3d91; color: white; padding: 14px 16px; border-radius: 10px; margin-top: 16px; font-weight: 900; font-size: 18px; }
-.inv-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 22px; padding-top: 10px; }
-.inv-sign { text-align: center; font-size: 13px; color: #555; }
-.inv-sign .line { width: 140px; border-top: 1px solid #333; margin: 28px auto 6px; }
-.inv-stamp { width: 145px; height: 145px; object-fit: contain; transform: rotate(-8deg); opacity: .95; }
-.inv-stamp-fallback { width: 145px; height: 145px; border: 3px solid #1a4fc0; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; color: #1a4fc0; font-weight: 900; font-size: 12px; line-height: 1.4; transform: rotate(-8deg); padding: 10px; }
-.inv-note { text-align: center; font-size: 12px; color: #777; margin-top: 14px; border-top: 1px dashed #ccc; padding-top: 10px; }
+input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; }
+.btn { background: #25D366; color: white; border: none; padding: 15px; border-radius: 10px; font-size: 18px; font-weight: 900; cursor: pointer; width: 100%; margin-top: 14px; }
 footer { text-align: center; color: #888; padding: 20px; font-size: 13px; }
 </style>
 </head>
@@ -51,11 +28,10 @@ footer { text-align: center; color: #888; padding: 20px; font-size: 13px; }
 
 <header>
 <h1>🛡️ العربية للتأمين - عمان</h1>
-<p>اختر باقتك، عبي بياناتك، واحصل على فاتورتك فوراً</p>
+<p>اختر باقتك، عبي بياناتك، وارسالها واتساب فوراً</p>
 </header>
 
 <div class="container">
-
 <h3 class="section-title">💰 اختر الباقة</h3>
 <div class="card">
 <div class="pkg active" onclick="selectPkg(this,'سيارة خاصة - عمان فقط',39)"><b>🚗 سيارة خاصة - عمان فقط</b><span>39 ريال</span></div>
@@ -74,35 +50,10 @@ footer { text-align: center; color: #888; padding: 20px; font-size: 13px; }
 <label>رقم الليسن *</label><input id="license" placeholder="رقم رخصة القيادة">
 <label>المحافظة *</label><select id="gov"><option>مسقط</option><option>ظفار</option><option>مسندم</option><option>البريمي</option><option>الداخلية</option><option>شمال الباطنة</option><option>جنوب الباطنة</option><option>شمال الشرقية</option><option>جنوب الشرقية</option><option>الظاهرة</option><option>الوسطى</option></select>
 <label>رقم الهاتف / واتساب *</label><input id="phone" placeholder="مثال: 9689XXXXXXX">
-<button class="btn btn-blue" onclick="makeInvoice()">🧾 إنشاء الفاتورة</button>
+<button class="btn" onclick="sendWhats()">📲 إرسال الطلب واتساب</button>
+</div>
 </div>
 
-<div id="invoice">
-  <div class="inv-top">
-    <div><h2>شركة التأمين العربية فالكون<br><span style="font-size:15px; font-weight:700;">ARABIA INSURANCE FALCON CO.</span></h2><p>سلطنة عمان - مسقط | واتساب: 71932335</p></div>
-    <div class="inv-badge">فاتورة رسمية<br>INVOICE</div>
-  </div>
-  <div class="inv-body">
-    <div class="inv-meta"><span id="invNo">فاتورة رقم: INV-0001</span><span id="invDate">التاريخ: -</span></div>
-    <table class="inv-table" id="invRows"></table>
-    <div class="inv-total-box"><span>الإجمالي المستحق</span><span id="invTotal"></span></div>
-    <div class="inv-footer">
-      <div class="inv-sign"><div class="line"></div>توقيع الموظف<br><b>العربية للتأمين</b></div>
-      <div>
-        <img src="stamp.png" class="inv-stamp" onerror="this.style.display='none';document.getElementById('stampFallback').style.display='flex'">
-        <div id="stampFallback" class="inv-stamp-fallback" style="display:none;">شركة التأمين<br>العربية فالكون<br>ARABIA INSURANCE<br>FALCON CO.</div>
-      </div>
-    </div>
-    <p class="inv-note">يرجى تحويل المبلغ وإرسال رقم التحويل على الواتساب لتفعيل التأمين - شكراً لثقتكم بنا</p>
-  </div>
-</div>
-
-<div id="afterBtns" style="display:none">
-<button class="btn btn-dark" onclick="downloadInvoice()">📸 تحميل صورة الفاتورة</button>
-<button class="btn" onclick="sendWhats()">📲 إرسال البيانات + الفاتورة واتساب</button>
-</div>
-
-</div>
 <footer>© 2026 العربية للتأمين - عمان | جميع الحقوق محفوظة</footer>
 
 <script>
@@ -114,7 +65,7 @@ function selectPkg(el, name, price){
   selName = name; selPrice = price;
   document.getElementById('selectedText').innerText = name + ' - ' + price + ' ريال';
 }
-function makeInvoice(){
+function sendWhats(){
   let n = document.getElementById('custName').value.trim();
   let t = document.getElementById('carType').value;
   let m = document.getElementById('carModel').value.trim();
@@ -123,37 +74,7 @@ function makeInvoice(){
   let g = document.getElementById('gov').value;
   let ph = document.getElementById('phone').value.trim();
   if(!n || !m || !p || !l || !ph){ alert('عبي كل الحقول المطلوبة'); return; }
-  let invNum = 'INV-' + Math.floor(1000 + Math.random()*9000);
-  document.getElementById('invNo').innerText = 'فاتورة رقم: ' + invNum;
-  document.getElementById('invDate').innerText = 'التاريخ: ' + new Date().toLocaleDateString('ar-OM');
-  document.getElementById('invRows').innerHTML = `
-    <tr><td>اسم العميل</td><td>${n}</td></tr>
-    <tr><td>الباقة المختارة</td><td>${selName}</td></tr>
-    <tr><td>نوع المركبة</td><td>${t}</td></tr>
-    <tr><td>موديل المركبة</td><td>${m}</td></tr>
-    <tr><td>رقم اللوحة</td><td>${p}</td></tr>
-    <tr><td>رقم الليسن</td><td>${l}</td></tr>
-    <tr><td>المحافظة</td><td>${g}</td></tr>
-    <tr><td>رقم الهاتف</td><td>${ph}</td></tr>
-  `;
-  document.getElementById('invTotal').innerText = selPrice + ' ريال عماني';
-  document.getElementById('invoice').style.display = 'block';
-  document.getElementById('afterBtns').style.display = 'block';
-  document.getElementById('invoice').scrollIntoView({behavior:'smooth'});
-  window._inv = {n,t,m,p,l,g,ph,invNum};
-}
-function downloadInvoice(){
-  html2canvas(document.getElementById('invoice'),{scale:2}).then(c=>{
-    let a = document.createElement('a');
-    a.download = 'فاتورة-التأمين.png';
-    a.href = c.toDataURL();
-    a.click();
-  });
-}
-function sendWhats(){
-  if(!window._inv){ alert('أنشئ الفاتورة أولاً'); return; }
-  let d = window._inv;
-  let msg = `طلب تأمين جديد - العربية للتأمين عمان\n\n🧾 فاتورة رقم: ${d.invNum}\n👤 اسم العميل: ${d.n}\n📦 الباقة: ${selName} - ${selPrice} ريال\n🚗 نوع المركبة: ${d.t}\n🚙 الموديل: ${d.m}\n🔢 رقم اللوحة: ${d.p}\n🪪 رقم الليسن: ${d.l}\n📍 المحافظة: ${d.g}\n📞 الهاتف: ${d.ph}\n\nتم إنشاء الفاتورة، سأرسل صورة الفاتورة الآن، يرجى إرسال رقم التحويل`;
+  let msg = `طلب تأمين جديد - العربية للتأمين عمان\n\n👤 اسم العميل: ${n}\n📦 الباقة: ${selName} - ${selPrice} ريال\n🚗 نوع المركبة: ${t}\n🚙 الموديل: ${m}\n🔢 رقم اللوحة: ${p}\n🪪 رقم الليسن: ${l}\n📍 المحافظة: ${g}\n📞 الهاتف: ${ph}`;
   window.open('https://wa.me/96871932335?text=' + encodeURIComponent(msg), '_blank');
 }
 </script>
